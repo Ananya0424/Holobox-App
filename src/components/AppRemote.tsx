@@ -1,4 +1,4 @@
-import { ArrowLeft, RotateCw } from 'lucide-react';
+import { ArrowLeft, ExternalLink, RotateCw } from 'lucide-react';
 import { useStage } from '../context/StageContext';
 import type { AppItem } from '../services/types';
 import { Artwork } from './Artwork';
@@ -34,7 +34,20 @@ export function AppRemote({ app }: { app: AppItem }) {
               Open it anyway
             </button>
           ) : (
-            !problem && status === 'ready' && <p>Use the project on the Holobox screen. A touchpad appears here when the Holobox runs in kiosk mode.</p>
+            !problem &&
+            status === 'ready' && (
+              <>
+                <p>Use the project on the Holobox screen, or open it on this phone.</p>
+                <a
+                  href={app.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mx-auto flex h-12 items-center gap-2 rounded-2xl border border-ink/15 bg-ink/6 px-5 text-sm font-medium text-ink active:bg-ink/12"
+                >
+                  <ExternalLink className="size-4" /> Open on this phone
+                </a>
+              </>
+            )
           )}
         </div>
       )}
