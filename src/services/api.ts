@@ -26,6 +26,7 @@ async function send<T>(method: string, url: string, body?: unknown): Promise<T> 
 const post = <T,>(url: string, body: unknown) => send<T>('POST', url, body);
 
 export const signIn = (password: string, role: Role) => post<{ role: Role }>('/api/login', { password, role });
+export const tryDisplayUnlock = () => post<{ unlocked: boolean }>('/api/display-unlock', {});
 export const pair = (secret: { token?: string; code?: string }) => post<{ role: Role }>('/api/pair', secret);
 export const signOut = () => post('/api/logout', {});
 

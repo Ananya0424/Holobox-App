@@ -48,6 +48,7 @@ export async function createServer(config = loadConfig()) {
   const bridge = new BrowserBridge({ port: config.browserControlPort, appPort: config.port });
   const localOrigin = `http://localhost:${config.port}`;
   let displayOrigin = localOrigin;
+  let displayUnlockUntil = 0;
   const stage = new Stage({
     catalog,
     bridge,
@@ -132,7 +133,18 @@ export async function createServer(config = loadConfig()) {
     limiter.clear(key);
     const role = ['remote', 'admin'].includes(request.body.role) ? request.body.role : 'display';
     if (role === 'display' && !presence().display) stage.command({ type: 'view', view: 'home' });
+    if (role === 'remote') displayUnlockUntil = Date.now() + 2 * 60_000;
     startSession(request, response, role, true);
+  });
+  app.post('/api/display-unlock', (request, response) => {
+    if (Date.now() >= displayUnlockUntil) return response.json({ unlocked: false });
+    displayUnlockUntil = 0;
+    if (!presence().display) stage.command({ type: 'view', view: 'home' });
+    const previous = session(request);
+    if (previous) auth.revoke(previous.id);
+    const { token } = auth.create('display', true);
+    response.cookie(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: request.secure, maxAge: auth.maxAge, path: '/' });
+    response.json({ unlocked: true });
   });
   app.post('/api/pair', json, (request, response) => {
     const key = `pair:${request.ip}`;
@@ -250,6 +262,7 @@ export async function createServer(config = loadConfig()) {
 
     socket.on('command', guard((input) => {
       if (input?.type === 'lock') {
+        displayUnlockUntil = 0;
         stage.command({ type: 'view', view: 'home' });
         // Let this reply leave first, in case it came from the Holobox itself.
         setTimeout(() => endSessions(auth.revokeRole('display')), 50);

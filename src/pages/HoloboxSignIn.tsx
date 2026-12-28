@@ -1,8 +1,8 @@
 import { ArrowRight, Eye, EyeOff, LoaderCircle } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Ambient } from '../components/Ambient';
-import { signIn } from '../services/api';
+import { signIn, tryDisplayUnlock } from '../services/api';
 import type { Brand } from '../services/types';
 
 const rise = (delay: number) => ({
@@ -16,6 +16,23 @@ export function HoloboxSignIn({ brand, onSignedIn }: { brand: Brand; onSignedIn:
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    let stopped = false;
+    const check = () =>
+      tryDisplayUnlock().then(
+        (res) => {
+          if (!stopped && res.unlocked) onSignedIn();
+        },
+        () => {},
+      );
+    void check();
+    const timer = setInterval(check, 2000);
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+  }, [onSignedIn]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
