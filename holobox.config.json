@@ -1,0 +1,12 @@
+{
+  "companyName": "HoloBox911",
+  "welcomeTitle": "Welcome to our showcase",
+  "welcomeMessage": "Enter the access password to begin the demonstration.",
+  "logo": "/brand/logo-dark.webp",
+  "port": 4100,
+  "publicUrl": "",
+  "trustProxy": false,
+  "sessionDays": 7,
+  "browserControlPort": 9333,
+  "orientation": "portrait"
+}

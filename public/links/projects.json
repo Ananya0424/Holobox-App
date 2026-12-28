@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Waani Avatar",
+    "url": "https://waani-avatar-full.vercel.app/",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/waani-avatar.png"
+  },
+  {
+    "name": "Meta Avatar",
+    "url": "https://meta-avatar.vercel.app/",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/meta-avatar.png"
+  },
+  {
+    "name": "Pushkar Avatar",
+    "url": "https://pushkar-avatar.vercel.app/",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/pushkar-avatar.png"
+  },
+  {
+    "name": "Prasoon Joshi Avatar",
+    "url": "https://ai-avatar-chat-nine.vercel.app/?p=prasoon-joshi",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/prasoon-joshi-avatar.png"
+  },
+  {
+    "name": "Jhonty Avatar",
+    "url": "https://ai-avatar-chat-nine.vercel.app/?p=jhonty",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/jhonty-avatar.png"
+  },
+  {
+    "name": "AI Avatar Admin",
+    "url": "https://ai-avatar-admin.vercel.app/",
+    "category": "AI Avatars"
+  },
+  {
+    "name": "Sadhguru Avatar",
+    "url": "https://sadguru-avatar.vercel.app/",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/sadhguru-avatar.png"
+  },
+  {
+    "name": "Ketaki Avatar",
+    "url": "https://ketaki-avatar.vercel.app/",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/ketaki-avatar.png"
+  },
+  {
+    "name": "Swami Vivekananda Avatar",
+    "url": "https://swamivivekanand.holobox911.com/anam/",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/swami-vivekananda-avatar.png"
+  }
+]
