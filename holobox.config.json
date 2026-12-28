@@ -8,5 +8,6 @@
   "trustProxy": false,
   "sessionDays": 7,
   "browserControlPort": 9333,
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "driveFolderId": "1NmJaUr5ak4BJGf4BxiC_O2-zdDq3MXW1"
 }

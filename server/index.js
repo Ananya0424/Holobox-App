@@ -10,6 +10,7 @@ import { Catalog } from './catalog.js';
 import { ContentEditor, ContentError } from './content.js';
 import { checkEmbedding } from './embed-check.js';
 import { loadConfig } from './config.js';
+import { syncDriveVideos } from './drive-sync.js';
 import { lanAddress, phoneOrigin } from './network.js';
 import { Pairing } from './pairing.js';
 import { Stage } from './stage.js';
@@ -314,6 +315,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(`  Content   ${catalog.data.videos.length} videos, ${catalog.data.apps.length} applications`);
   if (auth.generatedPassword) console.log(`\n  Your first password is: ${auth.generatedPassword}\n  Choose your own with: npm run set-password`);
   console.log('');
+  void syncDriveVideos(config);
   const quit = () => holobox.close().finally(() => process.exit(0));
   process.on('SIGINT', quit);
   process.on('SIGTERM', quit);

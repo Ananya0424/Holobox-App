@@ -15,6 +15,7 @@ const DEFAULTS = {
   sessionDays: 7,
   browserControlPort: 9333,
   orientation: 'auto',
+  driveFolderId: '',
 };
 
 /** Reads holobox.config.json. Environment variables win, so deployments need no file edits. */
