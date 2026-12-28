@@ -1,8 +1,8 @@
-import { ArrowRight, Eye, EyeOff, LoaderCircle } from 'lucide-react';
+import { LoaderCircle, Smartphone } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect } from 'react';
 import { Ambient } from '../components/Ambient';
-import { signIn, tryDisplayUnlock } from '../services/api';
+import { tryDisplayUnlock } from '../services/api';
 import type { Brand } from '../services/types';
 
 const rise = (delay: number) => ({
@@ -12,11 +12,6 @@ const rise = (delay: number) => ({
 });
 
 export function HoloboxSignIn({ brand, onSignedIn }: { brand: Brand; onSignedIn: () => void }) {
-  const [password, setPassword] = useState('');
-  const [visible, setVisible] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-
   useEffect(() => {
     let stopped = false;
     const check = () =>
@@ -33,23 +28,6 @@ export function HoloboxSignIn({ brand, onSignedIn }: { brand: Brand; onSignedIn:
       clearInterval(timer);
     };
   }, [onSignedIn]);
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!password || busy) return;
-    setBusy(true);
-    setError('');
-    // Only allowed straight after a touch or key press, so ask now and not after the reply.
-    document.documentElement.requestFullscreen?.().catch(() => {});
-    try {
-      await signIn(password, 'display');
-      onSignedIn();
-    } catch (problem) {
-      setError((problem as Error).message);
-      setPassword('');
-      setBusy(false);
-    }
-  }
 
   return (
     <main className="grid h-dvh place-items-center px-8">
@@ -72,38 +50,14 @@ export function HoloboxSignIn({ brand, onSignedIn }: { brand: Brand; onSignedIn:
           {brand.welcomeTitle}
         </motion.h1>
         <motion.p {...rise(0.35)} className="mt-6 portrait:mt-3 text-[1.2rem] text-muted">
-          {brand.welcomeMessage}
+          Enter the access password on your phone to begin.
         </motion.p>
 
-        <motion.form {...rise(0.5)} onSubmit={submit} className="mt-12 portrait:mt-6 w-full max-w-[30rem]">
-          <div key={error} className={`glass prism-edge flex h-[4.6rem] items-center rounded-full pr-2.5 pl-8 focus-within:[--edge:1] ${error ? 'shake' : ''}`}>
-            <input
-              autoFocus
-              type={visible ? 'text' : 'password'}
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder="Password"
-              aria-label="Password"
-              aria-invalid={Boolean(error)}
-              aria-describedby="sign-in-error"
-              autoComplete="current-password"
-              className="h-full min-w-0 flex-1 bg-transparent text-[1.25rem] outline-none placeholder:text-muted"
-            />
-            <button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Hide password' : 'Show password'} className="grid size-12 place-items-center rounded-full text-muted hover:text-ink">
-              {visible ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
-            </button>
-            <button
-              type="submit"
-              disabled={!password || busy}
-              className="ml-1 flex h-[3.35rem] items-center gap-2.5 rounded-full bg-ink px-7 text-[1.05rem] font-medium text-canvas transition duration-300 hover:shadow-[0_.8rem_2.5rem_-.5rem_rgb(34_115_216/.55)] disabled:opacity-45"
-            >
-              Enter {busy ? <LoaderCircle className="size-5 animate-spin" /> : <ArrowRight className="size-5" />}
-            </button>
-          </div>
-          <p id="sign-in-error" role="alert" className="mt-5 min-h-7 text-[1.05rem] text-danger">
-            {error}
-          </p>
-        </motion.form>
+        <motion.div {...rise(0.5)} className="glass prism-edge mt-12 portrait:mt-8 inline-flex h-[4.2rem] items-center gap-3.5 rounded-full px-8 text-[1.1rem] text-muted">
+          <Smartphone className="size-5 text-ink" />
+          <span>Waiting for phone sign-in</span>
+          <LoaderCircle className="size-4.5 animate-spin text-ink/60" />
+        </motion.div>
       </div>
     </main>
   );
