@@ -58,5 +58,20 @@
     "url": "https://swamivivekanand.holobox911.com/anam/",
     "category": "AI Avatars",
     "thumbnail": "/thumbnails/swami-vivekananda-avatar.png"
+  },
+  {
+    "name": "Maritime",
+    "url": "https://ai-avatar-chat-nine.vercel.app/?p=maritime-amit",
+    "category": "AI Avatars",
+    "thumbnail": "/thumbnails/maritime.png",
+    "micTopic": "waani-mic-a3e7f2b4c9d1806f5e3b7a4c2d9f0e18"
+  },
+  {
+    "name": "Welspun",
+    "url": "https://welspun.holobox911.com/waani"
+  },
+  {
+    "name": "NBS",
+    "url": "https://nbs.holobox911.com"
   }
 ]
