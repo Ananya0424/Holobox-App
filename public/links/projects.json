@@ -3,31 +3,36 @@
     "name": "Waani Avatar",
     "url": "https://waani-avatar-full.vercel.app/",
     "category": "AI Avatars",
-    "thumbnail": "/thumbnails/waani-avatar.png"
+    "thumbnail": "/thumbnails/waani-avatar.png",
+    "micTopic": "waani-avatar-mic-9f4a2e71c86b3d05"
   },
   {
     "name": "Meta Avatar",
     "url": "https://meta-avatar.vercel.app/",
     "category": "AI Avatars",
-    "thumbnail": "/thumbnails/meta-avatar.png"
+    "thumbnail": "/thumbnails/meta-avatar.png",
+    "micTopic": "meta-avatar-mic-427d9d0c832fa768"
   },
   {
     "name": "Pushkar Avatar",
     "url": "https://pushkar-avatar.vercel.app/",
     "category": "AI Avatars",
-    "thumbnail": "/thumbnails/pushkar-avatar.png"
+    "thumbnail": "/thumbnails/pushkar-avatar.png",
+    "micTopic": "pushkar-avatar-mic-58e2c1a7940fb316"
   },
   {
     "name": "Prasoon Joshi Avatar",
     "url": "https://ai-avatar-chat-nine.vercel.app/?p=prasoon-joshi",
     "category": "AI Avatars",
-    "thumbnail": "/thumbnails/prasoon-joshi-avatar.png"
+    "thumbnail": "/thumbnails/prasoon-joshi-avatar.png",
+    "micTopic": "waani-mic-a3e7f2b4c9d1806f5e3b7a4c2d9f0e18"
   },
   {
     "name": "Jhonty Avatar",
     "url": "https://ai-avatar-chat-nine.vercel.app/?p=jhonty",
     "category": "AI Avatars",
-    "thumbnail": "/thumbnails/jhonty-avatar.png"
+    "thumbnail": "/thumbnails/jhonty-avatar.png",
+    "micTopic": "waani-mic-a3e7f2b4c9d1806f5e3b7a4c2d9f0e18"
   },
   {
     "name": "AI Avatar Admin",
@@ -38,13 +43,15 @@
     "name": "Sadhguru Avatar",
     "url": "https://sadguru-avatar.vercel.app/",
     "category": "AI Avatars",
-    "thumbnail": "/thumbnails/sadhguru-avatar.png"
+    "thumbnail": "/thumbnails/sadhguru-avatar.png",
+    "micTopic": "pushkar-avatar-mic-58e2c1a7940fb316"
   },
   {
     "name": "Ketaki Avatar",
     "url": "https://ketaki-avatar.vercel.app/",
     "category": "AI Avatars",
-    "thumbnail": "/thumbnails/ketaki-avatar.png"
+    "thumbnail": "/thumbnails/ketaki-avatar.png",
+    "micTopic": "ketaki-avatar-mic-d4832e1651d3de01"
   },
   {
     "name": "Swami Vivekananda Avatar",

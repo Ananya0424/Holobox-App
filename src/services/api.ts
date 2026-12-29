@@ -27,6 +27,7 @@ const post = <T,>(url: string, body: unknown) => send<T>('POST', url, body);
 
 export const signIn = (password: string, role: Role) => post<{ role: Role }>('/api/login', { password, role });
 export const tryDisplayUnlock = () => post<{ unlocked: boolean }>('/api/display-unlock', {});
+export const sendMicTrigger = (topic: string, text = 'mic-toggle') => post<{ ok: boolean }>('/api/app-mic', { topic, text });
 export const pair = (secret: { token?: string; code?: string }) => post<{ role: Role }>('/api/pair', secret);
 export const signOut = () => post('/api/logout', {});
 

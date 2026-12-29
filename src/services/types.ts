@@ -18,6 +18,7 @@ export interface VideoItem extends Item {
 export interface AppItem extends Item {
   url: string;
   openMode: 'auto' | 'embed' | 'window';
+  micTopic?: string;
 }
 export interface Catalog {
   videos: VideoItem[];

@@ -153,6 +153,7 @@ export class Catalog extends EventEmitter {
           category: text(entry.category),
           thumbnail: text(entry.thumbnail) ? this.#existing(text(entry.thumbnail), images) : images.get(slug(name)) || '',
           openMode: OPEN_MODES.includes(entry.openMode) ? entry.openMode : 'auto',
+          ...(text(entry.micTopic) ? { micTopic: text(entry.micTopic) } : {}),
           source: file,
         });
       });

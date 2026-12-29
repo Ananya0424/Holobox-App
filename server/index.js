@@ -146,6 +146,22 @@ export async function createServer(config = loadConfig()) {
     response.cookie(COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: request.secure, maxAge: auth.maxAge, path: '/' });
     response.json({ unlocked: true });
   });
+  app.post('/api/app-mic', signedIn, json, async (request, response) => {
+    const topic = String(request.body?.topic || '').trim();
+    const message = String(request.body?.text || 'mic-toggle').trim() || 'mic-toggle';
+    if (!topic || !catalog.data.apps.some((app) => app.micTopic === topic)) return response.status(400).json({ error: 'Unknown mic topic' });
+    try {
+      const upstream = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+        method: 'POST',
+        body: message,
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!upstream.ok) return response.status(502).json({ error: 'Could not reach avatar trigger' });
+      response.json({ ok: true });
+    } catch {
+      response.status(502).json({ error: 'Could not reach avatar trigger' });
+    }
+  });
   app.post('/api/pair', json, (request, response) => {
     const key = `pair:${request.ip}`;
     if (limited(request, response, key)) return;
