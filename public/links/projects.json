@@ -68,10 +68,12 @@
   },
   {
     "name": "Welspun",
-    "url": "https://welspun.holobox911.com/waani"
+    "url": "https://welspun.holobox911.com/waani",
+    "thumbnail": "/thumbnails/welspun.png"
   },
   {
     "name": "NBS",
-    "url": "https://nbs.holobox911.com"
+    "url": "https://nbs.holobox911.com",
+    "thumbnail": "/thumbnails/nbs.png"
   }
 ]
