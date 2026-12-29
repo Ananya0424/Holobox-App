@@ -139,7 +139,6 @@ export async function createServer(config = loadConfig()) {
   });
   app.post('/api/display-unlock', (request, response) => {
     if (Date.now() >= displayUnlockUntil) return response.json({ unlocked: false });
-    displayUnlockUntil = 0;
     if (!presence().display) stage.command({ type: 'view', view: 'home' });
     const previous = session(request);
     if (previous) auth.revoke(previous.id);
