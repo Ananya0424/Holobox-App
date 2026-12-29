@@ -57,6 +57,17 @@ export function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (screenRole !== 'display') return;
+    const toggleFullscreen = (event: MouseEvent) => {
+      if ((event.target as Element | null)?.closest('button, a, input, select')) return;
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      else document.documentElement.requestFullscreen?.().catch(() => {});
+    };
+    document.addEventListener('dblclick', toggleFullscreen);
+    return () => document.removeEventListener('dblclick', toggleFullscreen);
+  }, []);
+
   const SignIn = { display: HoloboxSignIn, remote: RemoteSignIn, admin: AdminSignIn }[screenRole];
   const Page = screenRole === 'display' ? HoloboxPage : RemotePage;
   return (
