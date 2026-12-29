@@ -10,6 +10,7 @@ import { Catalog } from './catalog.js';
 import { ContentEditor, ContentError } from './content.js';
 import { checkEmbedding } from './embed-check.js';
 import { loadConfig } from './config.js';
+import { handleAppProxy } from './app-proxy.js';
 import { syncDriveVideos } from './drive-sync.js';
 import { lanAddress, phoneOrigin } from './network.js';
 import { Pairing } from './pairing.js';
@@ -223,6 +224,7 @@ export async function createServer(config = loadConfig()) {
   app.use('/api/admin', admin);
 
   const media = { index: false, dotfiles: 'ignore', fallthrough: false };
+  app.use('/app-proxy/:id', signedIn, (request, response, next) => handleAppProxy(request, response, catalog).catch(next));
   app.use('/videos', signedIn, express.static(catalog.dirs.videos, media));
   app.use('/thumbnails', signedIn, express.static(catalog.dirs.thumbnails, media));
   app.use('/captured', signedIn, express.static(catalog.dirs.captured, { ...media, immutable: true, maxAge: '30d' }));

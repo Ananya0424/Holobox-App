@@ -84,7 +84,7 @@ export function AppStage({ app }: { app: AppItem }) {
       {mode === 'embed' && (
         <iframe
           key={openId}
-          src={app.url}
+          src={app.micTopic ? `/app-proxy/${app.id}/${new URL(app.url, location.href).search}` : app.url}
           title={app.name}
           onLoad={() => report('ready')}
           allow="autoplay *; fullscreen *; camera *; microphone *; display-capture; geolocation; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; gamepad; clipboard-write"
