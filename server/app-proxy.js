@@ -16,6 +16,14 @@ function injectedShim(appId) {
     }
     return NativeFetch(input, init);
   };
+  const micListeners = [];
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || ev.data.__holoboxMic !== true) return;
+    const msg = new MessageEvent('message', { data: String(ev.data.text || 'mic-toggle') });
+    for (const entry of micListeners) {
+      try { entry.fn.call(entry.es, msg); } catch {}
+    }
+  });
   const NativeES = window.EventSource;
   if (!NativeES) return;
   window.EventSource = function(url, opts) {
@@ -33,10 +41,12 @@ function injectedShim(appId) {
     const origAdd = es.addEventListener.bind(es);
     es.addEventListener = (type, fn, options) => {
       if (type !== 'message' || typeof fn !== 'function') return origAdd(type, fn, options);
+      micListeners.push({ es, fn });
       return origAdd(type, (ev) => { const next = unwrap(ev); if (next) fn.call(es, next); }, options);
     };
     Object.defineProperty(es, 'onmessage', {
       set(fn) {
+        if (typeof fn === 'function') micListeners.push({ es, fn });
         origAdd('message', (ev) => { const next = unwrap(ev); if (next && typeof fn === 'function') fn.call(es, next); });
       },
       configurable: true,

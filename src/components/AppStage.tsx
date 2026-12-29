@@ -55,7 +55,19 @@ export function AppStage({ app }: { app: AppItem }) {
   const openWindow = useProjectWindow(app, stage, active);
   const report = (next: string) => socket.emit('app-status', { openId, status: next });
   const container = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
   const [box, setBox] = useState({ width: 0, height: 0 });
+
+  useEffect(() => {
+    const onMic = (payload: { topic?: string; text?: string }) => {
+      if (!app.micTopic || payload?.topic !== app.micTopic) return;
+      frame.current?.contentWindow?.postMessage({ __holoboxMic: true, text: payload.text || 'mic-toggle' }, '*');
+    };
+    socket.on('app-mic', onMic);
+    return () => {
+      socket.off('app-mic', onMic);
+    };
+  }, [socket, app.micTopic]);
 
   useEffect(() => {
     const el = container.current;
@@ -83,6 +95,7 @@ export function AppStage({ app }: { app: AppItem }) {
     <div ref={container} className="fixed inset-0 overflow-hidden bg-canvas">
       {mode === 'embed' && (
         <iframe
+          ref={frame}
           key={openId}
           src={app.micTopic ? `/app-proxy/${app.id}/${new URL(app.url, location.href).search}` : app.url}
           title={app.name}
